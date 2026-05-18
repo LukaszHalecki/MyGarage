@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Build / cache
+dist/
+build/
+.next/
+.cache/
+*.log
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
