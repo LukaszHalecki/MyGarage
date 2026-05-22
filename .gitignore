@@ -2,8 +2,13 @@
 node_modules/
 vendor/
 
-# Build / cache
+# Expo
+.expo/
 dist/
+web-build/
+expo-env.d.ts
+
+# Build / cache
 build/
 .next/
 .cache/
@@ -13,6 +18,8 @@ build/
 .env
 .env.*
 !.env.example
+!.env.local.example
+.env.local
 
 # OS & IDE
 .DS_Store
@@ -20,6 +27,16 @@ Thumbs.db
 .idea/
 .vscode/
 *.swp
+
+# Stare duplikaty poza app/ (nieużywane przez Expo Router)
+/ui/
+/index.tsx
+/onboarding.tsx
+/setupFonts.ts
+/storage.ts
+/useAppFonts.ts
+/useAuth.ts
+/cursorrules
 
 # Python
 __pycache__/

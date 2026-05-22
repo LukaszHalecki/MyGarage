@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --app-background: #fafafa;
+  --app-foreground: #0a0a0a;
+}
+
+html.dark {
+  --app-background: #0a0a0a;
+  --app-foreground: #f5f5f5;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    font-family: PlusJakartaSans_400Regular, system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    background-color: var(--app-background);
+    background-image: none;
+    color: var(--app-foreground);
+  }
+}

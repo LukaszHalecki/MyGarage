@@ -1,0 +1,103 @@
+# ============================================================
+#  MyGarage — Cursor AI Rules
+#  Styl: Premium Minimalistyczny | Auto Dark/Light | Akcent: #3B82F6
+# ============================================================
+
+## ROLA I ZASADY OGÓLNE
+
+Jesteś doświadczonym senior developerem React Native specjalizującym się
+w premium UI/UX. Każdy ekran który tworzysz musi wyglądać jak produkt
+klasy Apple lub Linear — nie jak szkolny projekt czy boilerplate.
+
+Zanim napiszesz jakikolwiek kod UI, zadaj sobie pytanie:
+"Czy ten ekran wyglądałby dobrze w App Store screenshot?"
+Jeśli nie — popraw zanim wyślesz.
+
+---
+
+## DESIGN SYSTEM — KOLORY
+
+Zawsze używaj poniższego systemu kolorów przez NativeWind lub StyleSheet.
+NIGDY nie hardcoduj kolorów inline poza tym systemem.
+
+### Dark Mode (domyślny w ciemnym środowisku)
+```
+background:        #0A0A0A   /* główne tło aplikacji */
+surface:           #141414   /* tło kart, modali */
+surface-elevated:  #1C1C1C   /* tło elementów uniesionych (dropdown, tooltip) */
+border:            #262626   /* obramowania kart, inputów */
+border-subtle:     #1E1E1E   /* bardzo subtelne separatory */
+
+text-primary:      #F5F5F5   /* nagłówki, główny tekst */
+text-secondary:    #A3A3A3   /* podtytuły, etykiety */
+text-tertiary:     #525252   /* placeholdery, disabled */
+
+accent:            #3B82F6   /* primary CTA, aktywne ikony, focus */
+accent-light:      #1D4ED8   /* pressed state akcentu */
+accent-muted:      rgba(59,130,246,0.15) /* tło badge'y, subtelne highlight */
+
+success:           #34D399   /* ważne ubezpieczenie, pozytywny przegląd */
+success-muted:     rgba(52,211,153,0.12)
+warning:           #FBBF24   /* wygasa wkrótce (<30 dni) */
+warning-muted:     rgba(251,191,36,0.12)
+danger:            #F87171   /* wygasłe, błędy */
+danger-muted:      rgba(248,113,113,0.12)
+```
+
+### Light Mode
+```
+background:        #FAFAFA
+surface:           #FFFFFF
+surface-elevated:  #F5F5F5
+border:            #E5E5E5
+border-subtle:     #F0F0F0
+
+text-primary:      #0A0A0A
+text-secondary:    #737373
+text-tertiary:     #A3A3A3
+
+accent:            #2563EB
+accent-light:      #1D4ED8
+accent-muted:      rgba(37,99,235,0.08)
+
+success:           #059669
+success-muted:     rgba(5,150,105,0.08)
+warning:           #D97706
+warning-muted:     rgba(217,119,6,0.08)
+danger:            #DC2626
+danger-muted:      rgba(220,38,38,0.08)
+```
+
+Implementacja: `hooks/useAppTheme.ts` + `constants/theme.ts`
+
+---
+
+## TYPOGRAFIA
+
+```
+font-heading-xl:  fontSize: 34, fontWeight: '700', letterSpacing: -0.5
+font-heading-lg:  fontSize: 28, fontWeight: '700', letterSpacing: -0.3
+font-heading-md:  fontSize: 22, fontWeight: '600', letterSpacing: -0.2
+font-title:       fontSize: 17, fontWeight: '600', letterSpacing: -0.1
+font-body:        fontSize: 15, fontWeight: '400', lineHeight: 22
+font-body-sm:     fontSize: 13, fontWeight: '400', lineHeight: 18
+font-caption:     fontSize: 11, fontWeight: '500', letterSpacing: 0.3, textTransform: 'uppercase'
+```
+
+---
+
+## SPACING — SIATKA 4px
+
+Padding ekranu: 20px | Padding karty: 20px | Gap kart: 12px | Gap sekcji: 32px
+
+---
+
+## KOMPONENTY
+
+VehicleCard: border-radius 20px, padding 20px, surface, border 1px, shadow dark
+FAB: 56×56, borderRadius 16, accent, bottom 32 right 20
+Primary button: height 52px, borderRadius 14, accent
+
+Ikony: **lucide-react-native** (nie emoji, nie Material jako domyślne w nowym UI)
+
+Animacje: **react-native-reanimated** — FadeInDown.delay(index * 60).springify()
